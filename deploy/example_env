@@ -1,0 +1,11 @@
+POSTGRES_DB=appdb
+POSTGRES_USER=appuser
+POSTGRES_PASSWORD=apppass
+
+REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_DB=0
+REDIS_KEY=visits
+REDIS_PASSWORD=apppass
+
+DATABASE_URL=postgresql+psycopg://appuser:apppass@postgres:5432/appdb

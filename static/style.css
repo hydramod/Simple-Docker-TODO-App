@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light dark;
+}
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  margin: 2rem;
+  line-height: 1.45;
+}
+h1 {
+  margin-bottom: 0.25rem;
+}
+.muted {
+  color: #666;
+  font-size: 0.95rem;
+}
+.row {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 320px;
+}
+form.inline {
+  display: inline;
+}
+form.add {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+input[type="text"] {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+.todo-title.done {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.right {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4rem;
+}
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.pill {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+}
+.count {
+  margin-top: 1rem;
+}
+.filters a {
+  margin-right: 0.4rem;
+}
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pill.ok {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+.pill.error {
+  border-color: #dc2626;
+  color: #dc2626;
+}

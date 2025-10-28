@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flask TODOs • Postgres + Redis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <h1>Flask TODOs</h1>
+    <p class="muted">A tiny TODO app using <strong>Postgres</strong> for data and <strong>Redis</strong> for a visit counter.</p>
+
+    <div class="row">
+      <div class="card">
+        <form class="add" method="post" action="{{ url_for('create_todo') }}">
+          <input type="text" name="title" placeholder="Add a task..." required />
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="filters">
+          <span class="pill">Filter:</span>
+          <a href="{{ url_for('home') }}">All</a>
+          <a href="{{ url_for('home', filter='active') }}">Active</a>
+          <a href="{{ url_for('home', filter='done') }}">Done</a>
+        </div>
+
+        {% if todos %}
+        <ul>
+          {% for t in todos %}
+            <li>
+              <form class="inline" method="post" action="{{ url_for('toggle_todo', todo_id=t.id) }}">
+                <button title="Toggle complete">{{ "☑︎" if t.done else "☐" }}</button>
+              </form>
+              <span class="todo-title {{ 'done' if t.done else '' }}">{{ t.title }}</span>
+              <span class="muted">#{{t.id}} • {{t.created_at}}</span>
+              <div class="right">
+                <form class="inline" method="post" action="{{ url_for('delete_todo', todo_id=t.id) }}">
+                  <button title="Delete">🗑</button>
+                </form>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+          <p class="muted">No tasks{{ ' (filter: ' + filter + ')' if filter else '' }}.</p>
+        {% endif %}
+
+        <p class="muted">Bulk:
+          <form class="inline" method="post" action="{{ url_for('clear_done') }}">
+            <button>Clear done</button>
+          </form>
+        </p>
+      </div>
+
+      <div class="card">
+        <p>Visit count: <strong id="visitCount">{{ visit_count }}</strong></p>
+        <p class="muted">Incremented via Redis.</p>
+
+        <!-- Live status panel -->
+        <div class="status-grid">
+          <div class="status-item">
+            <div class="muted">App health</div>
+            <span id="appHealth" class="pill">—</span>
+          </div>
+          <div class="status-item">
+            <div class="muted">DB health</div>
+            <span id="dbHealth" class="pill">—</span>
+          </div>
+          <div class="status-item">
+            <div class="muted">Todos</div>
+            <span id="todosCount" class="pill">—</span>
+          </div>
+        </div>
+        <p class="muted" id="lastUpdated"></p>
+      </div>
+    </div>
+  </body>
+</html>
