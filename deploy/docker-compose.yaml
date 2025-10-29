@@ -37,9 +37,7 @@ services:
     restart: "no"
 
   webapp:
-    build:
-      context: ..
-      dockerfile: ./Dockerfile
+    image: hydramod/simple-docker-todo-app
     environment:
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}
