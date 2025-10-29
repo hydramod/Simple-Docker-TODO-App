@@ -241,6 +241,84 @@ The `webapp` service passes the same secret to the application via environment v
 
 ---
 
+## CI: Build & Push Image (GitHub Actions)
+
+Create `.github/workflows/docker-publish.yml` to build and push your image to Docker Hub:
+
+```yaml
+name: Build & Push Docker image (Docker Hub)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "Dockerfile"
+      - "webapp/**"
+      - "static/**"
+      - "templates/**"
+      - "alembic/**"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "Dockerfile"
+      - "webapp/**"
+      - "static/**"
+      - "templates/**"
+      - "alembic/**"
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: hydramod/simple-docker-todo-app
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha
+            type=ref,event=branch
+            type=ref,event=tag
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build & push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          platforms: linux/amd64
+```
+
+Secrets to add in GitHub (Repo → Settings → Secrets and variables → Actions):
+
+`DOCKERHUB_USERNAME` – your Docker Hub username
+`DOCKERHUB_TOKEN` – a Docker Hub Personal Access Token with Read & Write (no Delete needed)
+
+About @v# in uses: lines: these are action versions, not “first run” counters. Use the latest stable major tag (e.g., @v4, @v6), or pin to a commit SHA for maximum reproducibility.
+
+---
+
 ## Troubleshooting
 
 These are the exact issues that can occur and how to resolve them.
