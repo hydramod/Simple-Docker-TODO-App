@@ -1,4 +1,3 @@
-# alembic/env.py
 import os, sys
 from pathlib import Path
 from alembic import context
